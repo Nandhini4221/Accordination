@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+body {
+  /* background: #f4f6f8; */
+  background: url("img2.jpg") no-repeat center/cover;
+  padding: 30px;
+  width: 100vw;
+  height: 170vh;
+  /* overflow-y: hidden; */
+  overflow-x: hidden;
+}
+
+.accordion,.accordion1,.accordion2,.accordion3,.accordion4,.accordion5,.accordion6 {
+  background: #ffffff;
+  padding: 15px 20px;
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.accordion h1,.accordion1 h1,.accordion2 h1,.accordion3 h1,.accordion4 h1,.accordion5 h1,.accordion6 h1 {
+  font-size: 18px;
+  margin-left: 500px;
+  color: #d11281;
+  font-size: 20px;
+}
+
+
+button {
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #007bff;
+}
+
+.p,.p1,.p2,.p3,.p4,.p5,.p6 {
+  overflow: hidden;
+}
+
+
+.content,.content1,.content2,.content3,.content4,.content5,.content6 {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  background: #ffffff;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  color: #555;
+  line-height: 1.6;
+}
+
+.show {
+  max-height: 200px;
+  padding: 15px 20px;
+}
+</style>
+  </head>
+  <body>
+    <div class="accordion">
+      <h1>What Is HTML</h1>
+      <button id="but" onclick="Content()">^</button>
+    </div>
+    <div class="p">
+      <p class="content" id="content">
+        HTML (HyperText Markup Language) is the standard language for creating
+        and structuring web content, forming the backbone of every website by
+        using tags and elements to organize text, images, links, and other media
+        into readable web pages that browsers display. It's a markup language,
+        not a programming one, defining the meaning and structure (headings,
+        paragraphs, lists) of content, while CSS handles styling and JavaScript
+        adds interactivity
+      </p>
+    </div>
+
+    <div class="accordion1">
+      <h1>What Is CSS</h1>
+      <button id="but1" onclick="Content1()">^</button>
+    </div>
+    <div class="p1">
+      <p class="content1" id="content1">
+        CSS (Cascading Style Sheets) is a stylesheet language used to describe
+        the presentation and visual formatting of a document written in a markup
+        language, most commonly HTML. It controls the look and feel of web
+        pages, separating content from desig
+      </p>
+    </div>
+    <div class="accordion2">
+      <h1>What Is JAVASCRIPT</h1>
+      <button id="but2" onclick="Content2()">^</button>
+    </div>
+    <div class="p2">
+      <p class="content2" id="content2">
+        JavaScript (JS) is a versatile, high-level programming language and one
+        of the three core technologies of the World Wide Web, alongside HTML and
+        CSS. It is primarily used to make web pages and applications dynamic and
+        interactive by enabling features that respond to user actions.
+      </p>
+    </div>
+    <div class="accordion3">
+      <h1>What Is MONGODB</h1>
+      <button id="but3" onclick="Content3()">^</button>
+    </div>
+
+    <div class="p3">
+      <p class="content3" id="content3">
+        MongoDB is a popular, open-source NoSQL document database designed for
+        modern application development and horizontal scaling. Unlike
+        traditional relational databases that use tables and rows, MongoDB
+        stores data in flexible, JSON-like formats called documents, which are
+        grouped into collection
+      </p>
+    </div>
+    <div class="accordion4">
+      <h1>What Is REACTJS</h1>
+      <button id="but4" onclick="Content4()">^</button>
+    </div>
+
+    <div class="p4">
+      <p class="content4" id="content4">
+        React.js (also known as React or ReactJS) is an open-source JavaScript
+        library for building user interfaces (UIs), particularly for single-page
+        applications (SPAs). It is maintained by Meta (formerly Facebook) and a
+        large community of individual developers and companies
+      </p>
+    </div>
+    <div class="accordion5">
+      <h1>What Is NODEJS</h1>
+      <button id="but5" onclick="Content5()">^</button>
+    </div>
+
+    <div class="p5">
+      <p class="content5" id="content5">
+        Node.js is a free, open-source, cross-platform JavaScript runtime
+        environment that allows developers to run JavaScript code outside of a
+        web browser. It enables server-side development, using the same language
+        for both frontend and backend, which was previously impossible
+      </p>
+    </div>
+    <div class="accordion6">
+      <h1>What Is EXPRESSTJS</h1>
+      <button id="but6" onclick="Content6()">^</button>
+    </div>
+
+    <div class="p6">
+      <p class="content6" id="content6">
+        Express.js (or simply Express) is a fast, unopinionated, and minimalist
+        back-end web application framework for Node.js. It provides a robust set
+        of features to simplify the process of building web applications and
+        APIs, making it the de facto standard server framework for Node.js
+      </p>
+    </div>
+
+    <script>
+
+//     VANTA.DOTS({
+//   el: "body",
+//   mouseControls: true,
+//   touchControls: true,
+//   gyroControls: false,
+//   minHeight: 200.00,
+//   minWidth: 200.00,
+//   scale: 1.00,
+//   scaleMobile: 1.00,
+//   color: 0x20a3ff,
+//   color2: 0x2974d9,
+//   backgroundColor: 0x0
+// })
+
+      const content = document.getElementById("content");
+      const content1 = document.getElementById("content1");
+      const content2 = document.getElementById("content2");
+      const content3 = document.getElementById("content3");
+      const content4 = document.getElementById("content4");
+      const content5 = document.getElementById("content5");
+      const content6 = document.getElementById("content6");
+      const but = document.getElementById("but");
+      const but1 = document.getElementById("but1");
+      const but2 = document.getElementById("but2");
+      const but3 = document.getElementById("but3");
+      const but4 = document.getElementById("but4");
+      const but5 = document.getElementById("but5");
+      const but6 = document.getElementById("but6");
+
+      function Content() {
+        content.classList.toggle("show");
+        but.textContent = content.classList.contains("show") ? "v" : "^";
+      }
+      function Content1() {
+        content1.classList.toggle("show");
+        but1.textContent = content1.classList.contains("show") ? "v" : "^";
+      }
+      function Content2() {
+        content2.classList.toggle("show");
+        but2.textContent = content2.classList.contains("show") ? "v" : "^";
+      }
+      function Content3() {
+        content3.classList.toggle("show");
+        but3.textContent = content3.classList.contains("show") ? "v" : "^";
+      }
+      function Content4() {
+        content4.classList.toggle("show");
+        but4.textContent = content4.classList.contains("show") ? "v" : "^";
+      }
+      function Content5() {
+        content5.classList.toggle("show");
+        but5.textContent = content5.classList.contains("show") ? "v" : "^";
+      }
+      function Content6() {
+        content6.classList.toggle("show");
+        but6.textContent = content6.classList.contains("show") ? "v" : "^";
+      }
+    </script>
+  </body>
+</html>
