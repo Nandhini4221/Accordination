@@ -1,0 +1,94 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toggle Sidebar</title>
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+<style>
+body{
+  background-image: url("img1.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  margin:0;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+}
+
+.menu-btn{
+  position:fixed;
+  top:15px;
+  left:15px;
+  font-size:24px;
+  color:white;
+  cursor:pointer;
+  z-index:1000;
+}
+
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-70px;
+  width:70px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:60px;
+  transition:0.3s ease;
+}
+
+.sidebar.active{
+  left:0;
+}
+
+.sidebar a{
+  position:relative;
+  color:white;
+  padding:20px 0;
+  width:100%;
+  text-align:center;
+  font-size:22px;
+  text-decoration:none;
+}
+
+.sidebar a span{
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  position:absolute;
+  left:70px;
+  top:50%;
+  transform:translateY(-50%);
+  /* background:#333; */
+  padding:6px 12px;
+  border-radius:5px;
+  font-size:16px;
+  /* white-space:nowrap; */
+  opacity:0;
+  transition:0.3s;
+}
+
+.sidebar a:hover span{
+  opacity:1;
+  
+}
+</style>
+</head>
+<body>
+<div class="menu-btn" onclick="toggleSidebar()">
+  <i class="fa-solid fa-bars"></i>
+</div>
+<div class="sidebar" id="sidebar">
+  <a href="#"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <a href="#"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  <a href="#"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  <a href="#"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+</div>
+<script>
+function toggleSidebar(){
+  document.getElementById("sidebar").classList.toggle("active");
+}
+</script> 
+</body>
+</html>
